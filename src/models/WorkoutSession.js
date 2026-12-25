@@ -35,7 +35,7 @@ const workoutSessionSchema = new mongoose.Schema(
   {
     exercise: {
       type: String,
-      enum: ['squat', 'pushup', 'deadlift','lunge'],
+      enum: ['squat', 'pushup', 'deadlift','bicepCurl'],
       required: true,
     },
     durationSec: { type: Number, required: true },
