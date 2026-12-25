@@ -3,6 +3,7 @@ import express from 'express';
 import cors from 'cors';
 import  connectDB  from './config/db.js';
 import sessionsRoutes from './routes/sessionRoutes.js';
+import chatRoutes from './routes/chatRoutes.js';
 import { errorHandler } from './middleware/errorHandler.js';    
 
 const app=express();
@@ -27,7 +28,7 @@ app.get('/api/health',(req,res)=>{
 }
 )
 app.use('/api/sessions',sessionsRoutes);
-
+app.use('/api/chat', chatRoutes);
 app.use(errorHandler);
 
 connectDB().then(() =>{

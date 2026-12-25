@@ -72,12 +72,19 @@ export const createSession = async (req, res, next) => {
 // GET /api/sessions
 export const getSessions = async (req, res, next) => {
   try {
-    const filter = {};
-    if (req.query.deviceId) {
-      filter.deviceId = String(req.query.deviceId).trim();
+    const deviceId =
+      typeof req.query.deviceId === 'string' ? req.query.deviceId.trim() : '';
+
+    // Never return all users' sessions if deviceId is missing
+    if (!deviceId) {
+      return res.json({
+        success: true,
+        count: 0,
+        data: [],
+      });
     }
 
-    const sessions = await WorkoutSession.find(filter)
+    const sessions = await WorkoutSession.find({ deviceId })
       .sort({ createdAt: -1 })
       .select('exercise totalReps riskScore fatigueDetected createdAt')
       .lean();
@@ -107,6 +114,16 @@ export const getSessionReport = async (req, res, next) => {
     const session = await WorkoutSession.findById(req.params.id).lean();
 
     if (!session) {
+      return res.status(404).json({
+        success: false,
+        error: 'Session not found',
+      });
+    }
+
+    // Verify deviceId if provided in query string
+    const queryDeviceId =
+      typeof req.query.deviceId === 'string' ? req.query.deviceId.trim() : '';
+    if (queryDeviceId && session.deviceId && session.deviceId !== queryDeviceId) {
       return res.status(404).json({
         success: false,
         error: 'Session not found',
