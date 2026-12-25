@@ -8,16 +8,17 @@ import { errorHandler } from './middleware/errorHandler.js';
 const app=express();
 const port=process.env.PORT || 5000;
 
-// const allowedOrigins = process.env.CLIENT_URL
-//   ? process.env.CLIENT_URL.split(',').map((url) => url.trim())
-//   : '*';
 
-// app.use(
-//   cors({
-//     origin: '*',
-//     allowedHeaders: ['Content-Type', 'Authorization', 'ngrok-skip-browser-warning'],
-//   })
-// );
+const allowedOrigins = process.env.CLIENT_URL
+  ? process.env.CLIENT_URL.split(',').map((url) => url.trim())
+  : '*';
+
+app.use(
+  cors({
+    origin: '*',
+    allowedHeaders: ['Content-Type', 'Authorization', 'ngrok-skip-browser-warning'],
+  })
+);
 
 app.use(express.json());
 
