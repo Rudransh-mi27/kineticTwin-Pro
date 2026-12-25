@@ -4,6 +4,7 @@ import { WorkoutSession } from '../models/WorkoutSession.js';
 export const createSession = async (req, res, next) => {
   try {
     const {
+      deviceId = null,
       exercise,
       durationSec,
       totalReps,
@@ -40,6 +41,7 @@ export const createSession = async (req, res, next) => {
         : `Completed ${totalReps} ${exercise} reps with steady velocity. Risk level: ${riskLevel}.`);
 
     const session = await WorkoutSession.create({
+      deviceId: deviceId ? String(deviceId).trim() : null,
       exercise,
       durationSec,
       totalReps,
@@ -70,7 +72,12 @@ export const createSession = async (req, res, next) => {
 // GET /api/sessions
 export const getSessions = async (req, res, next) => {
   try {
-    const sessions = await WorkoutSession.find()
+    const filter = {};
+    if (req.query.deviceId) {
+      filter.deviceId = String(req.query.deviceId).trim();
+    }
+
+    const sessions = await WorkoutSession.find(filter)
       .sort({ createdAt: -1 })
       .select('exercise totalReps riskScore fatigueDetected createdAt')
       .lean();

@@ -54,6 +54,12 @@ const workoutSessionSchema = new mongoose.Schema(
     summary: { type: String, default: '' },
     alerts: [alertSchema],
     reps: [repSchema],
+    deviceId: {
+  type: String,
+  trim: true,
+  index: true,
+  default: null,
+}
   },
   { timestamps: true }
 );
